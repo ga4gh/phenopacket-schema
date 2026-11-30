@@ -6,19 +6,18 @@ Phenopacket schema
 .. |Build Status| image:: https://travis-ci.org/phenopackets/phenopacket-schema.svg?branch=master
   :target: https://travis-ci.org/phenopackets/phenopacket-schema
 
-.. |Maven Central| image:: https://maven-badges.herokuapp.com/maven-central/org.phenopackets/phenopacket-schema/badge.svg
-  :target: https://maven-badges.herokuapp.com/maven-central/org.phenopackets/phenopacket-schema
+.. |Maven Central| image:: https://img.shields.io/maven-central/v/org.phenopackets/phenopacket-schema
+  :target: https://central.sonatype.com/artifact/org.phenopackets/phenopacket-schema
 
 .. |Documentation| image:: https://readthedocs.org/projects/phenopacket-schema/badge/?version=v2
     :target: https://phenopacket-schema.readthedocs.io/en/v2/?badge=v2
     :alt: Documentation Status
 
-This has been produced as part of the `GA4GH`_ `Clinical Phenotype Data Capture Workstream`_ and it merges the existing `GA4GH metadata-schemas`_ work with a more focused model from the `phenopacket-reference-implementation`_.
+This has been produced as part of the `GA4GH`_ `Clinical Phenotype Data Capture Workstream`_ and it merges the existing `GA4GH metadata-schemas`_ work with a more focused model from the original Phenopacket reference implementation.
 
 .. _GA4GH: https://ga4gh.org
 .. _Clinical Phenotype Data Capture Workstream: https://ga4gh-cp.github.io/
 .. _GA4GH metadata-schemas: https://github.com/ga4gh-metadata/metadata-schemas
-.. _phenopacket-reference-implementation: https://github.com/phenopackets/phenopacket-reference-implementation
 
 
 This is a re-defined version of the original phenopacket with a more individual-centric approach. This new approach was taken in order to simplify the code required to represent and manipulate the data and also better represent this sort of data as it is in day to day use.
@@ -61,7 +60,7 @@ The following sections describe how to achieve these two things.
 Include phenopackets into your project
 --------------------------------------
 
-**Java** people can incorporate phenopackets into their code by importing the jar using maven:
+For **Java**, add the schema dependency published on `Maven Central`_.
 
 .. code:: xml
 
@@ -72,12 +71,14 @@ Include phenopackets into your project
     </dependency>
 
 
-Using phenopackets in **Python** is also straightforward:
+For **Python**, install the `phenopackets package on PyPI`_.
 
 .. code:: bash
 
     pip install phenopackets
 
+.. _Maven Central: https://central.sonatype.com/artifact/org.phenopackets/phenopacket-schema
+.. _phenopackets package on PyPI: https://pypi.org/project/phenopackets/
 
 Exchanging Phenopackets directly
 --------------------------------
