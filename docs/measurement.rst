@@ -32,8 +32,8 @@ Data model
      - one of {:ref:`rstvalue` | :ref:`rstcomplexvalue`}
      - 1..1
      - The result of the measurement. In protobuf this is a ``oneof`` group.
-       A Measurement JSON object contains either ``value`` or ``complexValue``
-       as a property. REQUIRED.
+       The protobuf and Python member names are ``value`` and ``complex_value``.
+       In JSON they appear as ``value`` and ``complexValue``, respectively. REQUIRED.
    * - time_observed
      - :ref:`rsttimeelement`
      - 0..1
