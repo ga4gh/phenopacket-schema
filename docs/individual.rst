@@ -181,6 +181,14 @@ karyotypic_sex
 Phenopackets make use of an enumeration to denote the chromosomal sex of an individual. See :ref:`rstkaryotypicsex`.
 
 
+gender
+~~~~~~
+
+The individual's self-identified gender is represented by an optional
+:ref:`rstontologyclass` with an ontology term identifier and label. The
+``sex`` and ``karyotypic_sex`` fields represent phenotypic and chromosomal
+sex, respectively.
+
 taxonomy
 ~~~~~~~~
 For resources where there may be more than one organism being studied it is advisable to indicate the taxonomic
