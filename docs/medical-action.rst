@@ -22,7 +22,8 @@ Data model
    * - action
      - one of {:ref:`rstprocedure` | :ref:`rsttreatment` | :ref:`rstradiotherapy` | :ref:`rsttherapeuticregimen`}
      - 1..1
-     - One of a list of medical actions. REQUIRED.
+     - A protobuf ``oneof`` group. The selected member appears as a top-level
+       JSON property. REQUIRED.
    * - treatment_target
      - :ref:`rstontologyclass`
      - 0..1
