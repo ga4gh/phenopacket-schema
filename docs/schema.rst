@@ -22,6 +22,12 @@ and machine-readable, and to inter-operate with standards being developed in org
 
 The structure of the schema is defined in `protobuf <https://developers.google.com/protocol-buffers>`_. You can find out more in the section :ref:`rstprotobuf`.
 
+In the default `ProtoJSON representation <https://protobuf.dev/programming-guides/json/#field-names-as-json-keys>`_,
+field names written in snake_case in the .proto file appear in lowerCamelCase.
+For example, the ``time_at_last_encounter`` field of an :ref:`rstindividual`
+appears as ``timeAtLastEncounter`` in JSON.
+When validating by parsing with a Protobuf JSON parser, either spelling is accepted.
+
 .. _phenopacket-schema-diagram:
 
 Version 1.0
