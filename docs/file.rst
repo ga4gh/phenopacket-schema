@@ -68,7 +68,7 @@ individual_to_file_identifiers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 A map of identifiers mapping an individual referred to in the Phenopacket
 to an identifier used in the file.
-The key values must correspond to the Individual::id for the individuals in the message or Biosample::id for biosamples,
+The key values must correspond to the Individual::id for individuals or Biosample::id for biosamples in the containing record,
 the values must map to identifiers in the file.
 
 file_attributes
