@@ -23,6 +23,11 @@ produced as part of the build (:ref:`rstjavabuild`).
    Working with Phenopackets in Python <python>
    Working with Phenopackets in C++ <cpp>
 
+Rust users can use the separate `phenopackets crate <https://crates.io/crates/phenopackets>`_
+for generated bindings for schema versions 1 and 2. It supports the Protocol Buffers
+wire format out of the box. Enable its ``serde`` feature to work with JSON. See the
+`Rust binding examples <https://docs.rs/phenopackets/latest/phenopackets/>`_.
+
 Security disclaimer
 ~~~~~~~~~~~~~~~~~~~
 A stand-alone security review has been performed on the specification itself, however these example implementations are
