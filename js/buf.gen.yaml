@@ -1,0 +1,17 @@
+# TypeScript code generation for the `phenopackets` npm package: `npm run generate`.
+#
+# Uses the protoc-gen-es plugin installed from npm (see devDependencies in package.json), so no
+# remote plugins are involved. Keep @bufbuild/protoc-gen-es and the @bufbuild/protobuf runtime on
+# the same version.
+#
+# https://buf.build/docs/configuration/v2/buf-gen-yaml
+version: v2
+clean: true
+inputs:
+  - directory: ../proto
+plugins:
+  - local: protoc-gen-es
+    out: src/gen
+    opt:
+      - target=ts
+      - import_extension=js

@@ -1,0 +1,79 @@
+# Builds and tests the `phenopackets` Python package (python/). Publishing is done by hand for now:
+# the `publish` job at the end is commented out.
+#
+# The *_pb2 modules are generated from proto/ with Buf by python/hatch_build.py during the build,
+# so this needs no Buf setup beyond the BUF_TOKEN secret (optional; avoids rate limits on the
+# buf.build remote plugins).
+#
+# Publishing (once the `publish` job is uncommented): pushing a vX.Y.Z tag that matches the VERSION
+# file (see scripts/version.py) publishes the package to PyPI with trusted publishing. That needs a
+# one-off setup on PyPI: add a trusted publisher for this repository, workflow `python.yml` and
+# environment `pypi`.
+name: Python
+
+on:
+  push:
+    branches: [ "master" ]
+    tags: [ "v*" ]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  BUF_TOKEN: ${{ secrets.BUF_TOKEN }}
+
+defaults:
+  run:
+    working-directory: python
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: [ "3.10", "3.11", "3.12", "3.13", "3.14" ]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: uv sync --locked
+      - run: uv run pytest
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      # Builds the sdist, then the wheel from the sdist, which checks that the sdist is complete.
+      - run: uv build
+      # Run the tests against the built wheel, not the source tree.
+      - run: uv run --isolated --no-project --with dist/*.whl --with pytest pytest tests -p no:cacheprovider
+      - name: Check the tag matches VERSION and every library's version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 ../scripts/version.py check --tag "$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: python-dist
+          path: python/dist/
+          if-no-files-found: error
+
+  # Publishing from CI is switched off until the owners of every package have agreed to it and set it up.
+  # Publish by hand for now (see the Releasing section of README.rst). To switch it on, uncomment this job.
+  # publish:
+  #   if: startsWith(github.ref, 'refs/tags/v')
+  #   needs: [ test, build ]
+  #   runs-on: ubuntu-latest
+  #   environment: pypi
+  #   permissions:
+  #     id-token: write   # PyPI trusted publishing
+  #   steps:
+  #     - uses: actions/download-artifact@v8
+  #       with:
+  #         name: python-dist
+  #         path: dist/
+  #     - uses: astral-sh/setup-uv@v10
+  #     - run: uv publish dist/*
+  #       working-directory: .

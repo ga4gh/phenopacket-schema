@@ -1,0 +1,36 @@
+# Code generation for the phenopacket schema: `buf generate` (run from the repo root).
+#
+# Everything is written under gen/ (gitignored). `clean: true` wipes gen/ first, so stale output
+# from deleted or renamed messages can't linger. Don't put hand-written files in gen/.
+#
+# The published libraries are not generated here. Each generates from proto/ during its own build,
+# so `mvn`, `cargo`, `uv` and `npm` work without Buf installed:
+#   Java    Maven's protobuf-maven-plugin in java/pom.xml
+#   Rust    prost-build + protox in rust/build.rs
+#   Python  python/hatch_build.py, which runs `buf generate` with python/buf.gen.yaml on a copy of
+#           proto/ that moves ga4gh/ under phenopackets/ (the layout of the PyPI package)
+#   JS/TS   `npm run generate` in js/, with js/buf.gen.yaml and protoc-gen-es from npm
+#
+# The protocolbuffers/* plugins (here and in python/buf.gen.yaml) are pinned to the same protobuf
+# release as java/pom.xml (protobuf-java 4.36.2 == protoc v36.2). Bump them together, along with
+# the language runtimes:
+#   Python: protobuf>=7.36.2 (python/pyproject.toml)   C++: libprotobuf from protobuf release v36.2
+#
+# https://buf.build/docs/configuration/v2/buf-gen-yaml
+version: v2
+clean: true
+plugins:
+  # C++: gen/cpp/**/*.pb.{h,cc}
+  - remote: buf.build/protocolbuffers/cpp:v36.2
+    out: gen/cpp
+
+  # JSON Schema (draft 2020-12), one file per message:
+  #   *.jsonschema.json         uses the protobuf JSON (lowerCamelCase) field names that phenopacket
+  #                             JSON files use, and references other messages via $ref.
+  #   *.jsonschema.bundle.json  is self-contained: every referenced message is inlined under $defs.
+  #                             Use org.phenopackets.schema.v2.Phenopacket.jsonschema.bundle.json
+  #                             (or Family / Cohort) to validate a whole document.
+  # Unknown fields are rejected (additional_properties defaults to false), which catches misspelt keys.
+  - remote: buf.build/bufbuild/protoschema-jsonschema:v0.6.0
+    out: gen/jsonschema
+    opt: target=json+json-bundle

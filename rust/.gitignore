@@ -1,0 +1,3 @@
+/target/
+# Copy of ../proto made for `cargo package` / `cargo publish` (see README.md)
+/proto/

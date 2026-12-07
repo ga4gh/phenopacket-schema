@@ -1,0 +1,34 @@
+# Buf workspace for the phenopacket schema.
+# The .proto files in proto/ are the single source of truth for every language binding.
+#
+#   buf build      - compile the schema
+#   buf lint       - check style rules (see exceptions below)
+#   buf breaking --against '.git#branch=master'   - check for wire/JSON/API-incompatible changes
+#   buf generate   - generate code and JSON Schema into gen/ (see buf.gen.yaml)
+#
+# https://buf.build/docs/configuration/v2/buf-yaml
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - STANDARD
+  except:
+    # The published 1.x/2.x schema predates Buf's style guide. These rules can't be satisfied
+    # without renaming packages or enum values, which would break the wire format, the canonical
+    # JSON form, and the generated APIs, so they are relaxed rather than "fixed".
+    #
+    # Packages are org.phenopackets.* / org.ga4gh.* but the directories are phenopackets/ and ga4gh/.
+    - PACKAGE_DIRECTORY_MATCH
+    # proto/phenopackets/schema/v1/ holds both org.phenopackets.schema.v1 and ...v1.core.
+    - DIRECTORY_SAME_PACKAGE
+    # The *.core packages (e.g. org.phenopackets.schema.v2.core) don't end in a version.
+    - PACKAGE_VERSION_SUFFIX
+    # Enum values like MALE / UNKNOWN_SEX aren't prefixed with the enum name (SEX_MALE, SEX_UNSPECIFIED).
+    - ENUM_VALUE_PREFIX
+    - ENUM_ZERO_VALUE_SUFFIX
+breaking:
+  # FILE is the strictest rule set. It protects the binary wire format, the JSON field names
+  # (phenopackets are mostly exchanged as JSON) and the generated code's API.
+  use:
+    - FILE

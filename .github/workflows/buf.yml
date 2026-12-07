@@ -1,0 +1,44 @@
+# Lints the schema, checks pull requests for breaking changes, and generates the
+# C++ and JSON Schema outputs defined in buf.gen.yaml. The language libraries have their own workflows.
+#
+# Breaking-change detection compares a PR with its base branch, using the rules in buf.yaml.
+# If a PR is meant to break compatibility (for example a new major version), add the
+# "buf skip breaking" label to the PR.
+name: Buf
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    types: [ opened, synchronize, reopened, labeled, unlabeled ]
+
+permissions:
+  contents: read
+  pull-requests: write   # lets buf-action post its summary comment on the PR
+
+jobs:
+  buf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: bufbuild/buf-action@v1
+        with:
+          # Optional. Without a token, remote plugin use from buf.build is rate-limited.
+          token: ${{ secrets.BUF_TOKEN }}
+          lint: true
+          # The existing .proto files have never been run through `buf format`. Run
+          # `buf format -w` once, then switch this on.
+          format: false
+          # breaking: runs on pull requests by default, unless the "buf skip breaking" label is set.
+          # Nothing is published to the Buf Schema Registry.
+          push: false
+
+      - name: Generate code and JSON Schema
+        run: buf generate
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: buf-gen
+          path: gen/
+          if-no-files-found: error

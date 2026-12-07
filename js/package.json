@@ -1,0 +1,49 @@
+{
+  "name": "phenopackets",
+  "version": "2.0.2",
+  "description": "TypeScript/JavaScript bindings for the GA4GH Phenopacket Schema",
+  "keywords": ["phenopackets", "ga4gh", "protobuf", "phenotype", "bioinformatics"],
+  "homepage": "https://phenopacket-schema.readthedocs.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phenopackets/phenopacket-schema.git",
+    "directory": "js"
+  },
+  "bugs": "https://github.com/phenopackets/phenopacket-schema/issues",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./v1": {
+      "types": "./dist/v1.d.ts",
+      "default": "./dist/v1.js"
+    },
+    "./gen/*": {
+      "types": "./dist/gen/*.d.ts",
+      "default": "./dist/gen/*.js"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "buf generate --template buf.gen.yaml",
+    "build": "npm run generate && rm -rf dist && tsc -p tsconfig.json",
+    "test": "node --test \"test/**/*.test.js\"",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0"
+  },
+  "devDependencies": {
+    "@bufbuild/buf": "1.76.0",
+    "@bufbuild/protoc-gen-es": "2.17.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

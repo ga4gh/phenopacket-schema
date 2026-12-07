@@ -1,0 +1,68 @@
+# Builds and tests the `phenopacket-schema` Rust crate (rust/), and checks that it can be packaged
+# for crates.io with a copy of proto/ (see rust/README.md). Publishing is done by hand for now: the
+# `publish` job at the end is commented out.
+#
+# Publishing (once the `publish` job is uncommented): pushing a vX.Y.Z tag that matches the VERSION
+# file (see scripts/version.py) publishes the crate to crates.io with trusted publishing, so no API
+# token is stored in GitHub. That needs a one-off setup on crates.io: add a trusted publisher for
+# this repository, workflow `rust.yml` and environment `crates-io`. (crates.io only allows that for
+# a crate that already exists, so the very first version has to be published by hand.)
+name: Rust
+
+on:
+  push:
+    branches: [ "master" ]
+    tags: [ "v*" ]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+defaults:
+  run:
+    working-directory: rust
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup update stable && rustup default stable && rustup component add rustfmt clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: rust
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - name: Check the crate packages and builds on its own
+        run: |
+          cp -r ../proto proto
+          cargo package
+
+  # Publishing from CI is switched off until the owners of every package have agreed to it and set it up.
+  # Publish by hand for now (see the Releasing section of README.rst). To switch it on, uncomment this job.
+  # publish:
+  #   if: startsWith(github.ref, 'refs/tags/v')
+  #   needs: [ test ]
+  #   runs-on: ubuntu-latest
+  #   environment: crates-io
+  #   permissions:
+  #     id-token: write   # crates.io trusted publishing
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - name: Check the tag matches VERSION and every library's version
+  #       run: python3 ../scripts/version.py check --tag "$GITHUB_REF_NAME"
+  #     - run: rustup update stable && rustup default stable
+  #     # Exchanges the workflow's OIDC token for a short-lived crates.io token.
+  #     - uses: rust-lang/crates-io-auth-action@v1
+  #       id: auth
+  #     # cargo can't package files from outside the crate, so publish with a copy of the schema.
+  #     - name: Publish to crates.io
+  #       run: |
+  #         cp -r ../proto proto
+  #         cargo publish
+  #       env:
+  #         CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}

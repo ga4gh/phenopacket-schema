@@ -1,0 +1,64 @@
+# Builds and tests the `phenopackets` npm package (js/). Publishing is done by hand for now: the
+# `publish` job at the end is commented out.
+#
+# The TypeScript is generated from proto/ by `npm run build`, using the Buf CLI and protoc-gen-es
+# from npm, so no other setup is needed.
+#
+# Publishing (once the `publish` job is uncommented): pushing a vX.Y.Z tag that matches the VERSION
+# file (see scripts/version.py) publishes the package to npm with trusted publishing. That needs a
+# one-off setup on npmjs.com: add a trusted publisher for this repository, workflow `js.yml` and
+# environment `npm`. (npm only allows that for a package that already exists, so the very first
+# version has to be published by hand: `cd js && npm publish`.)
+name: JS
+
+on:
+  push:
+    branches: [ "master" ]
+    tags: [ "v*" ]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: js
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [ "22", "24" ]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: js/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  # Publishing from CI is switched off until the owners of every package have agreed to it and set it up.
+  # Publish by hand for now (see the Releasing section of README.rst). To switch it on, uncomment this job.
+  # publish:
+  #   if: startsWith(github.ref, 'refs/tags/v')
+  #   needs: [ test ]
+  #   runs-on: ubuntu-latest
+  #   environment: npm
+  #   permissions:
+  #     id-token: write   # npm trusted publishing (and provenance)
+  #   steps:
+  #     - uses: actions/checkout@v7
+  #     - uses: actions/setup-node@v7
+  #       with:
+  #         node-version: "24"
+  #         registry-url: "https://registry.npmjs.org"
+  #     - name: Check the tag matches VERSION and every library's version
+  #       run: python3 ../scripts/version.py check --tag "$GITHUB_REF_NAME"
+  #     - run: npm ci
+  #     # `prepack` runs the build.
+  #     - run: npm publish --access public

@@ -1,0 +1,33 @@
+[package]
+name = "phenopacket-schema"
+# Set from the VERSION file at the repository root by scripts/version.py: don't edit it by hand.
+version = "2.0.2"
+authors = ["Chris Mungall <cjmungall@lbl.gov>", "Jules Jacobsen <j.jacobsen@qmul.ac.uk>", "Peter Robinson <peter.robinson@jax.org>"]
+edition = "2021"
+rust-version = "1.82"
+description = "Rust bindings for the GA4GH Phenopacket Schema, with canonical protobuf JSON support"
+documentation = "https://phenopacket-schema.readthedocs.io/"
+repository = "https://github.com/phenopackets/phenopacket-schema"
+license = "BSD-3-Clause"
+keywords = ["phenopackets", "ga4gh", "serialization", "protobuf"]
+categories = ["science", "encoding"]
+readme = "README.md"
+# proto/ is a copy of ../proto made just before packaging (see README.md): `cargo package` can't
+# include files from outside the crate directory. build.rs uses ../proto when building in the repo.
+include = ["/proto/**/*.proto", "/src/**", "/build.rs", "/README.md", "/LICENSE"]
+
+[dependencies]
+prost = "0.14"
+pbjson = "0.9"
+pbjson-types = "0.9"
+serde = "1.0"
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[build-dependencies]
+prost = "0.14"
+prost-build = "0.14"
+pbjson-build = "0.9"
+# Pure-Rust .proto compiler, so building needs neither protoc nor a C/C++ toolchain.
+protox = "0.10"
