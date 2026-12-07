@@ -49,7 +49,7 @@ The subject block is an :ref:`rstindividual` element. The `id` can be arbitrary 
 
 phenotypicFeatures
 ~~~~~~~~~~~~~~~~~~
-This field can be used to represent clinical manifestations using the :ref:`phenotype` element. Phenotypes directly related to the biopsied or
+This field can be used to represent clinical manifestations using the :ref:`rstphenotypicfeature` element. Phenotypes directly related to the biopsied or
 extirpated tumor specimens should be reported in the `Biosample` element (see below). In this example,
 the patient is found to have `Hematuria <https://hpo.jax.org/app/browse/term/HP:0000790>`_
 and severe `Dysuria <https://hpo.jax.org/app/browse/term/HP:0100518>`_.
