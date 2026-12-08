@@ -241,7 +241,7 @@ MoleculeContext
 The molecular context of the variant. Default is ``unspecified_molecule_context``.
 
 .. list-table::
-   :widths: 25 25 25 50
+   :widths: 25 25 25
    :header-rows: 1
 
    * - Name
@@ -252,13 +252,13 @@ The molecular context of the variant. Default is ``unspecified_molecule_context`
      - Default
    * - genomic
      - 1
-     - :ref:`rstvariation` is a genomic variation
+     - :ref:`rstvrsvariation` is a genomic variation
    * - transcript
      - 2
-     - :ref:`rstvariation` is a transcript variation
+     - :ref:`rstvrsvariation` is a transcript variation
    * - protein
      - 3
-     - :ref:`rstvariation` is a protein variation
+     - :ref:`rstvrsvariation` is a protein variation
 
 Examples
 ########

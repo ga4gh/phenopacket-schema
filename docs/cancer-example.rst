@@ -74,7 +74,12 @@ each :ref:`rstbiosample` in turn. The entire collection of biosamples is represe
 
 .. code-block:: yaml
 
-    biosamples: [  ... ,  ... , ....],
+    biosamples:
+     - id: "sample1"
+     - id: "sample2"
+     - id: "sample3"
+     - id: "sample4"
+     - id: "sample5"
 
 biosample 1: Infiltrating Urothelial Carcinoma
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

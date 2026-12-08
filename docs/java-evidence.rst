@@ -36,12 +36,12 @@ This code produces the following Evidence element.
 .. code-block:: json
 
     {
-        evidence_code {
-            id: "ECO:0006017"
-            label: "author statement from published clinical study used in manual assertion"
+        "evidence_code" {
+            "id": "ECO:0006017",
+            "label": "author statement from published clinical study used in manual assertion"
         }
-        reference {
-            id: "PMID:20375004"
-            description: "Mutations in fibrillin-1 cause congenital scleroderma: stiff skin syndrome"
+        "reference" {
+            "id": "PMID:20375004",
+            "description": "Mutations in fibrillin-1 cause congenital scleroderma: stiff skin syndrome"
         }
     }
