@@ -6,8 +6,9 @@
 /gen/
 
 ### Documentation
-# Sphinx build output (see docs/conf.py)
+# Sphinx build output (see docs/conf.py) and the uv environment for building it (see docs/pyproject.toml)
 /docs/_build/
+/docs/.venv/
 
 ### Python bytecode (scripts/, docs/ and python/)
 __pycache__/

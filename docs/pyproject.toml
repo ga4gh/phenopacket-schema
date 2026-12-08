@@ -1,0 +1,23 @@
+# The Python environment for building the documentation (not a package: nothing here is installed or published).
+#
+#   uv run --project docs sphinx-build -b html docs docs/_build/html
+#
+# Read the Docs installs the same locked environment (see .readthedocs.yaml).
+[project]
+name = "phenopacket-schema-docs"
+version = "0"
+# Sphinx 9.2 needs Python 3.13 or later.
+requires-python = ">=3.13"
+dependencies = [
+    "Sphinx>=9.2,<10",
+    "sphinx_rtd_theme>=3.1",
+    # docs/_ext/protodoc.py: `buf build` reads the schema (same Buf CLI pin as python/pyproject.toml), protobuf
+    # reads the descriptors and checks the example fixtures (same range as the phenopackets package), and PyYAML
+    # shows the fixtures as YAML.
+    "buf-bin==1.76.0",
+    "protobuf>=7.36.2,<8",
+    "PyYAML>=6",
+]
+
+[tool.uv]
+package = false
