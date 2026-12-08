@@ -6,7 +6,7 @@ VariationDescriptor
 
 Variation Descriptors are part of the `VRSATILE framework <https://vrsatile.readthedocs.io>`_, a set of
 conventions extending the GA4GH `Variation Representation Specification (VRS) <https://vrs.ga4gh.org>`_.
-Descriptors allow for the complemetary use of human-readable labels, descriptions, alternate contexts,
+Descriptors allow for the complementary use of human-readable labels, descriptions, alternate contexts,
 and identifier cross-references alongside the precise computable representation of variation concepts
 provided by VRS.
 
@@ -108,6 +108,13 @@ Variation
 `VRS <https://vrs.ga4gh.org/en/stable/>`_ is a GA4GH standard which provides a computable representation of variation,
 be it a genomic, transcript or protein variation. VRS also provides mechanisms for representing haplotypes and systemic
 variation such as Copy Number Variants (CNVs).
+
+.. note::
+
+  When introduced in Phenopacket Schema v2, a protobuf version of VRS (github.com/ga4gh/vrs-protobuf) 
+  was derived from the source VRS representation in JSON schema and used for phenopackets.
+  The `vrs-protobuf` message structure is losslessly transformable but syntactically distinct 
+  from the native VRS JSON schema.
 
 .. _rstvcfrecord:
 
