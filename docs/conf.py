@@ -31,7 +31,7 @@
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
-extensions = ['sphinx.ext.githubpages', 'sphinx.ext.mathjax', 'sphinx.ext.mathjax','sphinx.ext.autosectionlabel']
+extensions = ['sphinx.ext.githubpages', 'sphinx.ext.mathjax','sphinx.ext.autosectionlabel']
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']
@@ -173,4 +173,4 @@ texinfo_documents = [
 
 def setup(app):
 #   app.add_javascript("custom.js")
-   app.add_stylesheet("custom.css")
+   app.add_css_file("custom.css")
