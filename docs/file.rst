@@ -4,7 +4,7 @@
 File
 ####
 
-The File message allows a Phenopacket to link the structured phenotypic data it contains to external files which can be
+The ``File`` element allows a Phenopacket to link the structured phenotypic data it contains to external files which can be
 used to inform analyses. For example the file could link to sequencing data in `VCF format <https://www.ncbi.nlm.nih.gov/pubmed/21653522>`_ as well
 as other data types.
 
@@ -18,7 +18,7 @@ Phenopacket can contain its own locally-scope files pertaining to that individua
 
 File
 ~~~~
-This message is used for information about a file.
+This element is used for information about a file.
 
 .. list-table::
     :widths: 25 25 25 75
@@ -43,7 +43,7 @@ This message is used for information about a file.
 
 **Example**
 
-The message below shows how a compressed VCF file should be specified. It indicates the sample identifier `NA12345` in
+The example below shows how a compressed VCF file should be specified. It indicates the sample identifier `NA12345` in
 the VCF file is equivalent to the Phenopacket individual identifier `patient23456`. The `fileAttributes` indicate that
 the file was called against the GRCh38 genome assembly, indicates the `fileFormat` is VCF and also provides a human-readable
 `description`.
@@ -68,7 +68,7 @@ individual_to_file_identifiers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 A map of identifiers mapping an individual referred to in the Phenopacket
 to an identifier used in the file.
-The key values must correspond to the Individual::id for the individuals in the message or Biosample::id for biosamples,
+The key values must correspond to the Individual::id for individuals or Biosample::id for biosamples in the containing record,
 the values must map to identifiers in the file.
 
 file_attributes
