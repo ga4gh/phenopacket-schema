@@ -205,6 +205,8 @@
                             <goal>generate</goal>
                         </goals>
                         <configuration>
+                            <!-- protoc 3.20.3 cannot generate Python stubs for proto3 optional fields. -->
+                            <protocVersion>3.21.12</protocVersion>
                             <pythonEnabled>true</pythonEnabled>
                             <pythonStubsEnabled>true</pythonStubsEnabled>
                             <outputDirectory>${python.src}</outputDirectory>

@@ -68,7 +68,7 @@ message VitalStatus {
   OntologyClass cause_of_death = 3;
 
   // ARGO mapping donor::survival_time
-  uint32 survival_time_in_days = 4;
+  optional uint32 survival_time_in_days = 4;
 }
 
 // Sex of an individual
