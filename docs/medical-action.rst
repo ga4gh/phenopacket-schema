@@ -22,7 +22,8 @@ Data model
    * - action
      - one of {:ref:`rstprocedure` | :ref:`rsttreatment` | :ref:`rstradiotherapy` | :ref:`rsttherapeuticregimen`}
      - 1..1
-     - One of a list of medical actions. REQUIRED.
+     - A protobuf ``oneof`` group. The selected member appears as a top-level
+       JSON property. REQUIRED.
    * - treatment_target
      - :ref:`rstontologyclass`
      - 0..1
@@ -48,12 +49,26 @@ Data model
 action
 ~~~~~~
 
-Each MedicalAction element refers to one of the following specific types of medical action:
+The protobuf ``action`` declaration is a ``oneof`` group. A MedicalAction
+JSON object has one of these properties at its top level.
 
-* :ref:`rstprocedure`
-* :ref:`rsttreatment`
-* :ref:`rstradiotherapy`
-* :ref:`rsttherapeuticregimen`
+* ``procedure`` (:ref:`rstprocedure`)
+* ``treatment`` (:ref:`rsttreatment`)
+* ``radiationTherapy`` (:ref:`rstradiotherapy`)
+* ``therapeuticRegimen`` (:ref:`rsttherapeuticregimen`)
+
+The following example shows a procedure.
+
+.. code-block:: json
+
+    {
+      "procedure": {
+        "code": {
+          "id": "NCIT:C51585",
+          "label": "Biopsy of Soft Palate"
+        }
+      }
+    }
 
 
 
