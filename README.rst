@@ -13,12 +13,13 @@ Phenopacket schema
     :target: https://phenopacket-schema.readthedocs.io/en/v2/?badge=v2
     :alt: Documentation Status
 
-This has been produced as part of the `GA4GH`_ `Clinical Phenotype Data Capture Workstream`_ and it merges the existing `GA4GH metadata-schemas`_ work with a more focused model from the `phenopacket-reference-implementation`_.
+This has been produced as part of the `GA4GH`_ `Clinical Phenotype Data Capture Workstream`_ and it merges the existing `GA4GH metadata-schemas`_ work with a more focused model. The reference implementations are available on PyPI_ and Maven_.
 
 .. _GA4GH: https://ga4gh.org
 .. _Clinical Phenotype Data Capture Workstream: https://ga4gh-cp.github.io/
 .. _GA4GH metadata-schemas: https://github.com/ga4gh-metadata/metadata-schemas
-.. _phenopacket-reference-implementation: https://github.com/phenopackets/phenopacket-reference-implementation
+.. _PyPI: https://pypi.org/project/phenopackets/
+.. _Maven: https://central.sonatype.com/artifact/org.phenopackets/phenopacket-schema
 
 
 This is a re-defined version of the original phenopacket with a more individual-centric approach. This new approach was taken in order to simplify the code required to represent and manipulate the data and also better represent this sort of data as it is in day to day use.
@@ -61,7 +62,7 @@ The following sections describe how to achieve these two things.
 Include phenopackets into your project
 --------------------------------------
 
-**Java** people can incorporate phenopackets into their code by importing the jar using maven:
+**Java** people can incorporate phenopackets into their code by importing the jar using Maven_:
 
 .. code:: xml
 
@@ -72,7 +73,7 @@ Include phenopackets into your project
     </dependency>
 
 
-Using phenopackets in **Python** is also straightforward:
+Using phenopackets in **Python** from PyPI_ is also straightforward:
 
 .. code:: bash
 
