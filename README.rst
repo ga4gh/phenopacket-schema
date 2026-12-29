@@ -6,8 +6,8 @@ Phenopacket schema
 .. |Build Status| image:: https://travis-ci.org/phenopackets/phenopacket-schema.svg?branch=master
   :target: https://travis-ci.org/phenopackets/phenopacket-schema
 
-.. |Maven Central| image:: https://maven-badges.herokuapp.com/maven-central/org.phenopackets/phenopacket-schema/badge.svg
-  :target: https://maven-badges.herokuapp.com/maven-central/org.phenopackets/phenopacket-schema
+.. |Maven Central| image:: https://img.shields.io/maven-central/v/org.phenopackets/phenopacket-schema
+  :target: https://central.sonatype.com/artifact/org.phenopackets/phenopacket-schema
 
 .. |Documentation| image:: https://readthedocs.org/projects/phenopacket-schema/badge/?version=v2
     :target: https://phenopacket-schema.readthedocs.io/en/v2/?badge=v2
